@@ -1,0 +1,4 @@
+project_id = "foodathome"
+
+[functions.ai]
+verify_jwt = false

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Наш холодильник</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Еда дома">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Food at Home — shared kitchen inventory. One phone column, coloured cards per storage place, red "eat first" card, Rubik throughout. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131313);--soft:light-dark(#f3f3f0,#1e1e1e);--ink:light-dark(#18181a,#f1f1ee);
+--mute:light-dark(#6a6a68,#a2a29e);--line:light-dark(#e5e5e0,#2d2d2b);--tom:#E24B4A;--tomInk:#A32D2D;
+--lemon:#ffd23f;--lemonInk:#2a2300}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.45 Rubik,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 96px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+h1{font:600 clamp(19px,5.4vw,24px)/1.1 Rubik,sans-serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row input{flex:1 1 auto;width:auto}.row .btn{flex:none;padding-inline:14px}
+h2{font:600 15px/1.2 Rubik,sans-serif;margin:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font:500 13px Rubik,sans-serif;color:var(--mute)}
+.lang{flex:none;display:flex;border:1.5px solid var(--line);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;color:var(--mute);font:600 14px Rubik;padding:8px 11px;border-radius:99px;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button,input,select{font:inherit;color:inherit}
+input,select{font-size:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;min-height:46px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2.5px solid var(--tom);outline-offset:2px}
+.btn{border:0;border-radius:12px;padding:12px 16px;min-height:46px;font-weight:600;background:var(--tom);color:#fff;white-space:nowrap}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;align-items:center}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.seg button{border:1.5px solid var(--line);background:none;border-radius:10px;min-height:40px;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 16px}
+.stat{background:var(--soft);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font:600 24px/1.1 Rubik}
+.stat span{font-size:13px;color:var(--mute)}
+.x{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:none;display:grid;place-items:center;color:var(--mute)}
+.x svg{width:16px;height:16px}
+.toast button{border:0;background:none;color:#FAC775;font-weight:700;margin-left:10px;padding:4px}
+.note{margin-top:4px;background:var(--lemon);color:var(--lemonInk);border-radius:18px;padding:14px 14px 6px;transform:rotate(-.6deg);box-shadow:0 8px 20px -12px rgba(120,90,0,.6)}
+.note h2{margin:0 0 6px;color:var(--lemonInk)}
+.note .it{border-color:rgba(42,35,0,.15)}
+.note .meta{color:rgba(42,35,0,.7)}
+.list{list-style:none;margin:0;padding:0}
+.it{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer;min-height:56px}
+.it:last-child{border-bottom:0}
+.it .nm{font-weight:500;overflow-wrap:break-word;hyphens:auto}
+.it .meta{font-size:13px;color:var(--mute)}
+.it .grow{flex:1}
+.tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.tag.low{background:var(--tom);color:#fff}
+.tag.bad{background:var(--lemonInk);color:var(--lemon)}
+.warn{color:var(--tomInk);font-weight:600}
+.empty{color:var(--mute);padding:14px 2px;font-size:15px}
+.chk{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.done .chk{background:var(--tom);border-color:var(--tom)}
+.done .chk::after{content:"";width:10px;height:6px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.done .nm{text-decoration:line-through;color:var(--mute)}
+.hint{font-size:13px;color:var(--tomInk);margin-top:2px}
+.hintbox{background:#FAEEDA;color:#633806;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));z-index:5}
+nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mute);min-height:52px;justify-content:center;border-radius:12px}
+nav button[aria-current=page]{color:var(--tom)}
+nav svg{width:24px;height:24px}
+.view[hidden]{display:none}
+.gear{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;display:grid;place-items:center;color:var(--ink)}
+.gear[hidden]{display:none}
+.gear svg{width:20px;height:20px}
+.hdr-r{display:flex;gap:8px;align-items:center;flex:none}
+#gate{padding-top:8px}
+#gate h2{font-size:20px;margin:8px 0 6px;display:block}
+#gate p{color:var(--mute);margin:0 0 16px}
+#gate input{margin-bottom:10px}#gate .row input{margin-bottom:0}
+.err{color:var(--tomInk);font-size:14px;min-height:20px;margin:4px 0}
+.code{font:600 34px/1 Rubik,sans-serif;letter-spacing:.12em;background:#FAEEDA;color:#633806;border-radius:16px;padding:18px;text-align:center;margin:8px 0}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin:22px 0 12px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+body.gated nav{display:none}
+.hot{margin-top:4px;background:#E24B4A;color:#fff;border-radius:20px;padding:14px}
+.hot.calm{background:#EAF3DE;color:#27500A}
+.hot h2{margin:0 0 10px;justify-content:flex-start;gap:8px;align-items:center}
+.hot h2 svg{width:20px;height:20px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:0;background:#fff;color:#791F1F;border-radius:99px;padding:8px 12px;min-height:38px;font-size:14px;font-weight:500;text-align:start;max-width:100%}
+.pill span{font-weight:400;opacity:.85}
+.loc{background:var(--c);color:var(--k);border-radius:20px;padding:4px 14px;margin-top:10px}
+.loc .it{border-color:var(--l)}.loc .it .meta{color:var(--m)}.loc .x{border-color:var(--l);color:var(--k)}.loc .empty{color:var(--m)}
+.loc .warn{color:#A32D2D}
+.L-fridge{--c:#E6F1FB;--k:#0C447C;--l:#B5D4F4;--m:#185FA5}
+.L-freezer{--c:#EEEDFE;--k:#3C3489;--l:#CECBF6;--m:#534AB7}
+.L-pantry{--c:#EAF3DE;--k:#27500A;--l:#C0DD97;--m:#3B6D11}
+.L-house{--c:#FBEAF0;--k:#72243E;--l:#F4C0D1;--m:#993556}
+.L-none{--c:#F1EFE8;--k:#444441;--l:#D3D1C7;--m:#5F5E5A}
+.sec .li{width:22px;height:22px;flex:none}
+.sec .chev{width:18px;height:18px;flex:none;transition:transform .15s}
+.sec[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.ic{width:30px;height:30px;border-radius:9px;background:var(--c);color:var(--m);display:grid;place-items:center;flex:none}
+.ic svg{width:18px;height:18px}
+.done .ic{background:#F1EFE8;color:#888780}
+.btn.add{width:46px;padding:0;display:grid;place-items:center}.btn.add svg{width:22px;height:22px}
+
+.drop{border:2px dashed var(--line);border-radius:18px;padding:22px 16px;text-align:center;display:block;cursor:pointer}
+.drop img{max-width:100%;max-height:300px;border-radius:10px;display:block;margin:0 auto 10px}
+.drop input{display:none}
+.rc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.rc input[type=checkbox]{width:22px;height:22px;min-height:0}
+.rc .f{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:6px;grid-column:2}
+.rc .f input,.rc .f select{min-height:40px;padding:8px 10px;border-radius:10px}
+.rc .off{opacity:.45}
+.spin{width:18px;height:18px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.note{transform:none}}
+.status{font-size:14px;background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.status[hidden]{display:none}
+dialog{border:0;border-radius:22px 22px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px);width:100%;max-width:640px;margin:auto auto 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.sec{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;cursor:pointer;font:inherit}
+.sec small{margin-left:auto;font:500 14px Rubik,sans-serif;color:var(--m)}
+.sec:focus-visible{outline:2.5px solid var(--tom);outline-offset:2px;border-radius:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1.5px solid var(--line);background:none;border-radius:99px;min-height:40px;padding:0 14px;font-size:14px;font-weight:500;white-space:nowrap}.chips button[aria-pressed=true]{border-color:var(--tom);background:var(--tom);color:#fff}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;text-align:start}
+input[type=date]::-webkit-date-and-time-value{text-align:start;margin:0}
+dialog .seg{margin-top:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.stackb{display:grid;gap:8px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 80px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;z-index:9;max-width:90vw}
+.toast[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Наш холодильник</h1>
+    <div class="hdr-r">
+    <div class="lang" role="group" aria-label="Язык / Idioma">
+      <button data-lang="ru" aria-pressed="true">RU</button>
+      <button data-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <button class="gear" id="gearBtn" aria-label="Settings" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20.5c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></button>
+    </div>
+  </header>
+  <div class="status" id="status" hidden></div>
+
+  <section id="gate" hidden></section>
+  <section class="view" id="v-home" hidden>
+        <div class="hot" id="soonBox"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3.9 0-7-2.8-7-6.6 0-2.5 1.4-4.4 3-6 .3 1.7 1.2 2.8 2.4 3.3C10 8.4 11.4 5.5 14 3c.4 3 2 4.6 3.4 6.3 1 1.3 1.6 2.9 1.6 5 0 3.8-3.1 6.7-7 6.7z"/></svg><span data-t="soon"></span></h2><div class="pills" id="soon"></div></div>
+    <h2 data-t="addTitle" style="margin-top:22px"></h2>
+    <div class="row"><input id="addIn" autocomplete="off" enterkeyhint="done"><button class="btn add" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <div id="homeLists"></div>
+  </section>
+
+  <section class="view" id="v-shop" hidden>
+    <div class="row"><input id="shopIn" autocomplete="off" enterkeyhint="done"><button class="btn add" id="shopBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <div id="shopHint"></div>
+    <h2><span data-t="toBuy"></span><small id="shopN"></small></h2>
+    <ul class="list" id="shopList"></ul>
+    <div class="stackb"><button class="btn ghost" id="clearDone" data-t="clearDone"></button></div>
+  </section>
+
+  <section class="view" id="v-rcpt" hidden>
+    <label class="drop" id="drop"><input type="file" accept="image/*" id="file"><div id="dropInner"></div></label>
+    <div class="stackb"><button class="btn" id="readBtn" disabled data-t="read"></button></div>
+    <div id="rcOut"></div>
+  </section>
+</main>
+
+<nav>
+  <button data-v="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 9.5h14M8.5 5.5v2M8.5 12.5v3"/></svg><span data-t="tHome"></span></button>
+  <button data-v="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5z"/><path d="M8.5 7a3.5 3.5 0 0 1 7 0"/></svg><span data-t="tShop"></span></button>
+  <button data-v="rcpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2.5h12v19l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span data-t="tRcpt"></span></button>
+</nav>
+
+<dialog id="dlg"><form id="dlgForm" novalidate></form></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script src="vendor/supabase-2.119.0.js"></script>
+<script>
+{
+const T={
+ru:{title:"Наш холодильник",tHome:"Дома",tShop:"Купить",tRcpt:"Чек",soon:"Съесть первым",nothingSoon:"Ничего не горит 👌",addTitle:"Добавить вручную",add:"Добавить",addPh:"Что положили?",
+fridge:"Холодильник",freezer:"Морозилка",pantry:"Кладовка",house:"Хозтовары",whereTo:"Куда кладём?",expTitle:"Срок годности",orDate:"или точная дата",noExp:"без срока",pickLoc:"Выбери, куда кладём",usually:n=>`обычно ~${n} дн.`,chips:["2 дня","3 дня","неделя","2 недели","месяц","3 месяца"],undo:"Вернуть",removed:"Удалено",empty:"Пусто",low:"мало",expired:"просрочено",
+boughtToday:"куплено сегодня",bought:d=>`куплено ${d} дн. назад`,left:d=>d===0?"съесть сегодня":`ещё ${d} дн.`,ago:d=>`просрочено на ${d} дн.`,
+shopPh:"Что купить?",toBuy:"Список покупок",clearDone:"Убрать купленное",noShop:"Список пуст",haveHome:"Дома уже есть:",
+pick:"Сфотографировать или выбрать чек",pickSub:"Mercadona, Consum, славянский магазин. Бытовая химия тоже попадёт — в «Хозтовары»",read:"Распознать чек",reading:"Читаю чек…",
+check:"Проверь перед сохранением",date:"Дата покупки",saveN:n=>`Добавить ${n}`,closes:"вычеркнет из списка:",nonFood:"не еда",
+nameRu:"Название (RU)",nameEs:"Название (ES)",loc:"Где лежит",exp:"Годен до",markLow:"Осталось мало",save:"Сохранить",
+gone:"Кончилось",goneList:"Кончилось → в список покупок",cancel:"Отмена",added:"Добавлено",addedN:n=>`Добавлено продуктов: ${n}`,inList:"Добавлено в список",
+noDb:"Нет связи с базой. Проверь интернет.",loading:"Загружаю…",slow:"Нет связи с базой. Показываю то, что было при последнем открытии.",
+noWrite:"",noAi:"Чтение чеков доступно только для вашего дома.",
+hello:"Привет! Войди, чтобы видеть общий холодильник",email:"Email",pass:"Пароль (от 6 символов)",signIn:"Войти",signUp:"Создать аккаунт",
+authErr:"Не получилось войти. Проверь email и пароль.",signUpErr:"Не получилось создать аккаунт. Возможно, он уже есть — попробуй «Войти».",
+houseTitle:"Почти готово",houseSub:"Создай общий дом или присоединись к уже созданному по коду.",createHouse:"Создать наш дом",or:"или",codePh:"Код из 6 символов",join:"Присоединиться",badCode:"Код не подошёл. Проверь и попробуй ещё раз.",
+setTitle:"Наш дом",inviteSub:"Код приглашения. Второй человек создаёт аккаунт и вводит этот код — и вы видите одни и те же продукты.",copy:"Скопировать код",copied:"Скопировано",signOut:"Выйти",close:"Закрыть",you:"Вы вошли как",aiErr:"Не получилось прочитать чек. Попробуй фото ровнее и ближе.",rate:"Слишком много запросов, попробуй через минуту.",
+qty:"шт"},
+es:{title:"Nuestra nevera",tHome:"En casa",tShop:"Comprar",tRcpt:"Ticket",soon:"Comer primero",nothingSoon:"Nada urgente 👌",addTitle:"Añadir a mano",add:"Añadir",addPh:"¿Qué has guardado?",
+fridge:"Nevera",freezer:"Congelador",pantry:"Despensa",house:"Droguería",whereTo:"¿Dónde lo guardas?",expTitle:"Caducidad",orDate:"o fecha exacta",noExp:"sin fecha",pickLoc:"Elige dónde va",usually:n=>`suele durar ~${n} días`,chips:["2 días","3 días","1 semana","2 semanas","1 mes","3 meses"],undo:"Deshacer",removed:"Borrado",empty:"Vacío",low:"queda poco",expired:"caducado",
+boughtToday:"comprado hoy",bought:d=>`comprado hace ${d} días`,left:d=>d===0?"comer hoy":`quedan ${d} días`,ago:d=>`caducado hace ${d} días`,
+shopPh:"¿Qué hay que comprar?",toBuy:"Lista de la compra",clearDone:"Quitar lo comprado",noShop:"La lista está vacía",haveHome:"Ya tienes en casa:",
+pick:"Haz una foto o elige el ticket",pickSub:"Mercadona, Consum, tienda eslava. La limpieza también entra — en «Droguería»",read:"Leer el ticket",reading:"Leyendo el ticket…",
+check:"Revisa antes de guardar",date:"Fecha de compra",saveN:n=>`Añadir ${n}`,closes:"tachará de la lista:",nonFood:"no es comida",
+nameRu:"Nombre (RU)",nameEs:"Nombre (ES)",loc:"Dónde está",exp:"Consumir antes de",markLow:"Queda poco",save:"Guardar",
+gone:"Se acabó",goneList:"Se acabó → a la lista",cancel:"Cancelar",added:"Añadido",addedN:n=>`Productos añadidos: ${n}`,inList:"Añadido a la lista",
+noDb:"Sin conexión con la base. Revisa internet.",loading:"Cargando…",slow:"Sin conexión con la base. Te enseño lo que había la última vez.",
+noWrite:"",noAi:"La lectura de tickets solo está disponible para vuestra casa.",
+hello:"¡Hola! Entra para ver la nevera compartida",email:"Email",pass:"Contraseña (mínimo 6)",signIn:"Entrar",signUp:"Crear cuenta",
+authErr:"No he podido entrar. Revisa el email y la contraseña.",signUpErr:"No he podido crear la cuenta. Quizá ya existe: prueba «Entrar».",
+houseTitle:"Casi listo",houseSub:"Crea vuestra casa o únete a una que ya existe con su código.",createHouse:"Crear nuestra casa",or:"o",codePh:"Código de 6 letras",join:"Unirme",badCode:"El código no vale. Revísalo y prueba otra vez.",
+setTitle:"Nuestra casa",inviteSub:"Código de invitación. La otra persona crea su cuenta y escribe este código, y veis los mismos productos.",copy:"Copiar código",copied:"Copiado",signOut:"Salir",close:"Cerrar",you:"Has entrado como",aiErr:"No he podido leer el ticket. Prueba con una foto más recta y cercana.",rate:"Demasiadas peticiones, prueba en un minuto.",
+qty:"ud"}};
+const LOCS=["fridge","freezer","pantry","house"];
+const SHELF={dairy:7,cheese:14,meat:2,fish:2,veg:6,fruit:7,bread:4,eggs:21,ready:3,sauce:45,dry:180,drink:30,sweets:60,other:7};
+let lang="ru";try{lang=localStorage.getItem("lang")||"ru"}catch(e){}
+const t=k=>T[lang][k];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const parseD=s=>{const [y,m,d]=String(s).split("-").map(Number);return new Date(y,(m||1)-1,d||1)};
+const addDays=(s,n)=>{if(n==null)return null;const d=parseD(s);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const diff=(a,b)=>Math.round((parseD(b)-parseD(a))/864e5);
+const okDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||""));
+const shelf=(cat,loc)=>loc==="house"?null:loc==="freezer"?90:(loc==="pantry"&&!["veg","fruit","bread"].includes(cat))?Math.max(SHELF[cat]||30,60):(SHELF[cat]||7);
+const nm=it=>{const n=it.n||{};return (lang==="es"?(n.es||n.ru):(n.ru||n.es))||"?"};
+const norm=s=>String(s||"").toLowerCase().replace(/ё/g,"е").normalize("NFD").replace(/[̀-ͯ]/g,"").trim();
+
+let closed={};try{closed=JSON.parse(localStorage.getItem("closed")||"{}")||{}}catch(e){}
+let db=null,sample=null,items=[],shop=[],view="home",canWrite=true,rc=null,photo=null;
+
+function toast(msg,undo){const el=$("toast");el.textContent=msg;if(undo){const b=document.createElement("button");b.textContent=t("undo");b.onclick=()=>{el.hidden=true;undo()};el.append(b)}el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,undo?5000:2200)}
+function setStatus(msg){const s=$("status");s.textContent=msg||"";s.hidden=!msg}
+
+function applyLang(){
+  document.documentElement.lang=lang;document.title=t("title");$("title").textContent=t("title");
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=t(el.dataset.t);if(typeof v==="string")el.textContent=v});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $("addIn").placeholder=t("addPh");$("shopIn").placeholder=t("shopPh");$("addBtn").setAttribute("aria-label",t("add"));$("shopBtn").setAttribute("aria-label",t("add"));
+  renderAll();
+}
+
+function matchHome(q){
+  const n=norm(q);if(n.length<3)return[];
+  return items.filter(it=>{const a=norm(it.n?.ru),b=norm(it.n?.es);
+    return [a,b].some(x=>x&&(x.includes(n)||(x.length>=3&&n.includes(x.split(" ")[0]))))});
+}
+function metaLine(it){
+  const td=today(),parts=[];
+  const b=okDate(it.bought)?diff(it.bought,td):null;
+  if(b!==null)parts.push(esc(b<=0?t("boughtToday"):t("bought")(b)));
+  if(okDate(it.exp)){const l=diff(td,it.exp);parts.push(l<0?`<span class="warn">${esc(t("ago")(-l))}</span>`:l<=3?`<span class="warn">${esc(t("left")(l))}</span>`:esc(t("left")(l)))}
+  return parts.join(" · ");
+}
+const ICP={fridge:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 9.5h14M8.5 5.5v2M8.5 12.5v3"/>',
+freezer:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 6l2.5-1.5M9.5 19.5 12 18l2.5 1.5"/>',
+pantry:'<path d="M9 3h6v3l2 3v10.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19.5V9l2-3zM7 13h10"/>',
+house:'<path d="M8 9h6v11.5a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zM9 9V5h4.5l2 2M18 4.5h2.5M18 7.5l2 1.2M18 1.5l2-1"/>',
+none:'<path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5zM8.5 7a3.5 3.5 0 0 1 7 0"/>'};
+const icon=(L,c)=>`<svg class="${c||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[L]||ICP.none}</svg>`;
+const XI=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>`;
+function itemLi(it){
+  const l=okDate(it.exp)?diff(today(),it.exp):99;
+  const tags=(it.low?`<span class="tag low">${esc(t("low"))}</span>`:"")+(l<0?`<span class="tag bad">${esc(t("expired"))}</span>`:"");
+  const q=Number(it.qty)>1?` <span class="meta">×${Number(it.qty)}</span>`:"";
+  return `<li class="it" data-id="${esc(it.id)}"><div class="grow"><div class="nm">${esc(nm(it))}${q}</div><div class="meta">${metaLine(it)}</div></div>${tags}<button class="x" data-gone="${esc(it.id)}" aria-label="${esc(t("gone"))}">${XI}</button></li>`;
+}
+function renderHome(){
+  const td=today(),f=norm($("addIn").value);
+  const vis=f?items.filter(it=>norm(it.n?.ru).includes(f)||norm(it.n?.es).includes(f)):items;
+  const soon=vis.filter(it=>it.loc!=="freezer"&&okDate(it.exp)&&diff(td,it.exp)<=3).sort((a,b)=>a.exp<b.exp?-1:1);
+  $("soonBox").classList.toggle("calm",!soon.length);
+  $("soon").innerHTML=soon.length?soon.map(it=>{const l=diff(td,it.exp);return `<button class="pill" data-id="${esc(it.id)}">${esc(nm(it))} · <span>${esc(l<0?t("expired"):t("left")(l))}</span></button>`}).join(""):`<span>${esc(t("nothingSoon"))}</span>`;
+  $("homeLists").innerHTML=LOCS.map(L=>{
+    const arr=vis.filter(i=>i.loc===L).sort((a,b)=>(a.exp||"9")<(b.exp||"9")?-1:1);
+    const open=f||!closed[L];
+    return `<div class="loc L-${L}"><h2 style="margin:0"><button class="sec" data-sec="${L}" aria-expanded="${open}">${icon(L,"li")}${esc(t(L))}<small>${arr.length}</small><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button></h2>${open?`<ul class="list">${arr.length?arr.map(itemLi).join(""):`<li class="empty">${esc(t("empty"))}</li>`}</ul>`:""}</div>`;
+  }).join("");
+}
+function hintHtml(q){
+  const m=matchHome(q);if(!m.length)return"";
+  return `<div class="hintbox"><b>${esc(t("haveHome"))}</b> `+m.slice(0,4).map(it=>`${esc(nm(it))} <span class="meta">(${metaLine(it)})</span>`).join(", ")+`</div>`;
+}
+function renderShop(){
+  const arr=[...shop].sort((a,b)=>(a.done-b.done)||((a.t||0)-(b.t||0)));
+  $("shopN").textContent=arr.filter(s=>!s.done).length||"";
+  $("shopList").innerHTML=arr.length?arr.map(s=>{
+    const m=s.done?[]:matchHome(s.name);
+    return `<li class="it ${s.done?"done":""} L-${LOCS.includes(s.loc)?s.loc:"none"}" data-sid="${esc(s.id)}"><span class="chk"></span><span class="ic">${icon(s.loc)}</span><div class="grow"><div class="nm">${esc(s.name)}</div>${m.length?`<div class="hint">${esc(t("haveHome"))} ${esc(m.slice(0,2).map(nm).join(", "))}</div>`:""}</div><button class="x" data-sdel="${esc(s.id)}" aria-label="×">${XI}</button></li>`;
+  }).join(""):`<li class="empty">${esc(t("noShop"))}</li>`;
+  $("shopHint").innerHTML=hintHtml($("shopIn").value);
+  $("clearDone").hidden=!shop.some(s=>s.done);
+}
+function renderRcpt(){
+  $("dropInner").innerHTML=photo?`<img src="${photo.url}" alt="">`:`<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--tom)"><path d="M6 2.5h12v19l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><div style="font-weight:600;margin-top:6px">${esc(t("pick"))}</div><div class="meta" style="color:var(--mute);font-size:14px">${esc(t("pickSub"))}</div>`;
+  $("readBtn").disabled=!photo||rc==="busy"||!sample;
+  $("readBtn").innerHTML=rc==="busy"?`<span class="spin"></span>${esc(t("reading"))}`:esc(t("read"));
+  const out=$("rcOut");
+  if(!rc||rc==="busy"){out.innerHTML=sample?"":`<p class="empty">${esc(t("noAi"))}</p>`;return}
+  const sel=rc.items.filter(x=>x.on);
+  const closes=[...new Set(sel.map(x=>x.shop).filter(Boolean))].map(id=>shop.find(s=>s.id===id)).filter(Boolean);
+  out.innerHTML=`<h2>${esc(t("check"))}</h2><label class="meta" style="font-size:13px;color:var(--mute)">${esc(t("date"))}</label><input type="date" id="rcDate" value="${esc(rc.date)}">`+
+  rc.items.map((x,i)=>`<div class="rc"><input type="checkbox" data-ri="${i}" ${x.on?"checked":""} aria-label="${esc(x.es)}"><div class="${x.on?"":"off"}"><b>${esc(lang==="es"?x.es:x.ru)}</b>${x.qty>1?` ×${x.qty}`:""}</div>
+  <div class="f ${x.on?"":"off"}"><input data-rn="${i}" value="${esc(lang==="es"?x.es:x.ru)}"><select data-rl="${i}">${LOCS.map(L=>`<option value="${L}" ${L===x.loc?"selected":""}>${esc(t(L))}</option>`).join("")}</select></div></div>`).join("")+
+  (closes.length?`<div class="hintbox">${esc(t("closes"))} ${esc(closes.map(s=>s.name).join(", "))}</div>`:"")+
+  `<div class="stackb"><button class="btn" id="rcSave" ${sel.length&&canWrite?"":"disabled"}>${esc(t("saveN")(sel.length))}</button></div>`;
+}
+function renderAll(){renderHome();renderShop();renderRcpt()}
+
+function go(v){view=v;document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);
+  document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.v===v));
+  document.querySelectorAll("nav button[aria-current]").forEach(b=>b.setAttribute("aria-current","page"));window.scrollTo(0,0)}
+
+async function write(fn){if(!db||!hh){toast(t("noDb"));return false}
+  try{await fn();return true}catch(e){toast(navigator.onLine===false?t("noDb"):((e&&e.message)||"Error"));loadAll();return false}}
+
+async function guess(name){
+  if(!sample)return null;
+  try{const r=await ai("guess",{name});
+    if(!r||typeof r!=="object")return null;
+    return {ru:String(r.ru||name).slice(0,80),es:String(r.es||name).slice(0,80),cat:SHELF[r.cat]?r.cat:r.cat==="house"?"house":"other",loc:LOCS.includes(r.loc)?r.loc:null};
+  }catch(e){return null}
+}
+const CHIPS=[2,3,7,14,30,90];
+function addManual(){
+  const name=$("addIn").value.trim();if(!name)return;
+  if(!db){toast(t("noDb"));return}
+  const st={loc:null,exp:null,touched:false,g:null,dead:false};
+  const f=$("dlgForm"),d=today();
+  const sug=()=>st.loc?shelf(st.g?.cat||"other",st.loc):null;
+  const draw=()=>{
+    const s=sug();
+    f.innerHTML=`<h2 style="margin-top:0">${esc(name)}</h2>
+    <label>${esc(t("whereTo"))}</label><div class="seg">${LOCS.map(L=>`<button type="button" data-al="${L}" aria-pressed="${L===st.loc}">${esc(t(L))}</button>`).join("")}</div>
+    <div ${st.loc?"":"hidden"}><label>${esc(t("expTitle"))}${s?` · <span style="color:var(--tomInk)">${esc(t("usually")(s))}</span>`:""}</label>
+    <div class="chips">${CHIPS.map((n,i)=>`<button type="button" data-ad="${n}" aria-pressed="${!!st.exp&&st.exp===addDays(d,n)}">${esc(t("chips")[i])}</button>`).join("")}<button type="button" data-ad="none" aria-pressed="${st.touched&&!st.exp}">${esc(t("noExp"))}</button></div>
+    <label for="aExp">${esc(t("orDate"))}</label><input type="date" id="aExp" value="${esc(st.exp||"")}"></div>
+    <div class="stackb"><button class="btn" value="save" ${st.loc?"":"disabled"}>${esc(st.loc?t("add"):t("pickLoc"))}</button><button class="btn ghost" value="cancel">${esc(t("cancel"))}</button></div>`;
+  };
+  const autoExp=()=>{if(!st.touched){const s=sug();st.exp=s==null?null:addDays(d,s)}};
+  draw();
+  f.onclick=e=>{const l=e.target.closest("[data-al]"),c=e.target.closest("[data-ad]");
+    if(l){st.loc=l.dataset.al;autoExp();draw()}
+    if(c){st.touched=true;st.exp=c.dataset.ad==="none"?null:addDays(d,+c.dataset.ad);draw()}};
+  f.onchange=e=>{if(e.target.id==="aExp"){st.touched=true;st.exp=okDate(e.target.value)?e.target.value:null;draw()}};
+  const dlg=$("dlg");dlg.returnValue="";dlg.showModal();
+  guess(name).then(g=>{if(st.dead||!g)return;st.g=g;if(!st.loc&&g.loc){st.loc=g.loc}autoExp();draw()});
+  dlg.onclose=async()=>{st.dead=true;f.onclick=f.onchange=null;
+    if(dlg.returnValue!=="save"||!st.loc)return;
+    const g=st.g,ref=db.collection("items").doc();
+    const ok=await write(()=>ref.set({n:{ru:g?.ru||name,es:g?.es||name},loc:st.loc,cat:g?.cat||"other",bought:d,exp:st.exp,low:false,qty:1,t:Date.now()}));
+    if(ok){$("addIn").value="";renderHome();toast(t("added"));
+      if(!g)guess(name).then(g2=>{if(g2)write(()=>ref.update({n:{ru:g2.ru,es:g2.es},cat:g2.cat}))})}
+  };
+}
+async function removeItem(id){const it=items.find(i=>i.id===id);if(!it||!db)return;const {id:_,...body}=it;
+  if(await write(()=>db.collection("items").doc(id).delete()))toast(t("removed")+": "+nm(it),()=>write(()=>db.collection("items").doc(id).set(body)));}
+async function addShop(name,loc){
+  name=String(name||"").trim();if(!name||!db)return false;
+  if(shop.some(s=>!s.done&&norm(s.name)===norm(name)))return true;
+  const ref=db.collection("shop").doc();
+  const ok=await write(()=>ref.set({name:name.slice(0,80),done:false,t:Date.now(),loc:LOCS.includes(loc)?loc:null}));
+  if(ok&&!LOCS.includes(loc))guess(name).then(g=>{if(g&&g.loc)write(()=>ref.update({loc:g.loc}))});
+  return ok;
+}
+
+function openItem(id){
+  const it=items.find(i=>i.id===id);if(!it)return;
+  const f=$("dlgForm");
+  f.innerHTML=`<h2 style="margin-top:0">${esc(nm(it))}</h2>
+  <div class="two"><div><label for="eRu">${esc(t("nameRu"))}</label><input id="eRu" value="${esc(it.n?.ru)}"></div><div><label for="eEs">${esc(t("nameEs"))}</label><input id="eEs" value="${esc(it.n?.es)}"></div></div>
+  <div class="two"><div><label for="eLoc">${esc(t("loc"))}</label><select id="eLoc">${LOCS.map(L=>`<option value="${L}" ${L===it.loc?"selected":""}>${esc(t(L))}</option>`).join("")}</select></div>
+  <div><label for="eExp">${esc(t("exp"))}</label><input type="date" id="eExp" value="${esc(okDate(it.exp)?it.exp:"")}"></div></div>
+  <label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px;margin-top:14px"><input type="checkbox" id="eLow" style="width:22px;min-height:22px" ${it.low?"checked":""}>${esc(t("markLow"))}</label>
+  <div class="stackb"><button class="btn" value="save">${esc(t("save"))}</button>
+  <div class="two"><button class="btn ghost" value="gone">${esc(t("gone"))}</button><button class="btn ghost" value="cancel">${esc(t("cancel"))}</button></div>
+  <button class="btn ghost" value="goneList" style="white-space:normal">${esc(t("goneList"))}</button></div>`;
+  const dlg=$("dlg");dlg.returnValue="";dlg.showModal();
+  dlg.onclose=async()=>{
+    const v=dlg.returnValue,ref=db&&db.collection("items").doc(id);if(!ref)return;
+    if(v==="save"){const exp=$("eExp").value;
+      await write(()=>ref.update({n:{ru:$("eRu").value.trim().slice(0,80)||it.n.ru,es:$("eEs").value.trim().slice(0,80)||it.n.es},loc:$("eLoc").value,exp:okDate(exp)?exp:($("eLoc").value==="house"?null:it.exp),low:$("eLow").checked}))}
+    if(v==="gone"||v==="goneList"){if(await write(()=>ref.delete())&&v==="goneList"){await addShop(nm(it),it.loc);toast(t("inList"))}}
+  };
+}
+
+async function shrink(file){
+  try{const bmp=await createImageBitmap(file);const k=Math.min(1,1800/Math.max(bmp.width,bmp.height));
+    const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),"image/jpeg",.85));
+  }catch(e){return file}
+}
+async function readReceipt(){
+  if(!photo||!sample)return;rc="busy";renderRcpt();
+  const list=shop.filter(s=>!s.done).map(s=>({id:s.id,name:s.name}));
+  try{
+    const r=await ai("receipt",{image:await toB64(photo.blob),shop:list});
+    const arr=Array.isArray(r?.items)?r.items:[];
+    if(!arr.length)throw 0;
+    rc={date:okDate(r.date)?r.date:today(),items:arr.slice(0,80).map(x=>({ru:String(x.ru||x.es||"").slice(0,80),es:String(x.es||x.ru||"").slice(0,80),cat:SHELF[x.cat]?x.cat:"other",
+      loc:LOCS.includes(x.loc)?x.loc:"fridge",qty:Math.max(1,Math.min(99,parseInt(x.qty)||1)),food:x.food!==false,shop:list.some(s=>s.id===x.shop)?x.shop:null,on:!/^bolsa/i.test(String(x.es||""))}))};
+  }catch(e){rc=null;toast(String(e&&e.message).includes("rate")?t("rate"):t("aiErr"))}
+  renderRcpt();
+}
+async function saveReceipt(){
+  if(!rc||rc==="busy"||!db)return;
+  const date=okDate($("rcDate").value)?$("rcDate").value:rc.date,sel=rc.items.filter(x=>x.on);
+  let n=0;
+  for(const x of sel){const ok=await write(()=>db.collection("items").add({n:{ru:x.ru,es:x.es},loc:x.loc,cat:x.cat,bought:date,exp:addDays(date,shelf(x.cat,x.loc)),low:false,qty:x.qty,t:Date.now()}));if(!ok)break;n++}
+  for(const id of new Set(sel.map(x=>x.shop).filter(Boolean)))await write(()=>db.collection("shop").doc(id).delete());
+  toast(t("addedN")(n));rc=null;photo=null;$("file").value="";renderRcpt();go("home");
+}
+
+// events
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("lang",lang)}catch(e){}applyLang()});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+$("addIn").oninput=renderHome;
+$("addIn").onkeydown=e=>{if(e.key==="Enter")addManual()};
+$("addBtn").onclick=addManual;
+document.querySelector("main").addEventListener("click",e=>{const sc=e.target.closest("[data-sec]");if(sc){const L=sc.dataset.sec;closed[L]=!closed[L];try{localStorage.setItem("closed",JSON.stringify(closed))}catch(x){}renderHome();return}const g=e.target.closest("[data-gone]");if(g){e.stopPropagation();removeItem(g.dataset.gone);return}const li=e.target.closest("[data-id]");if(li)openItem(li.dataset.id)});
+$("shopIn").oninput=()=>{$("shopHint").innerHTML=hintHtml($("shopIn").value)};
+const doShop=async()=>{if(await addShop($("shopIn").value)){$("shopIn").value="";renderShop()}};
+$("shopIn").onkeydown=e=>{if(e.key==="Enter")doShop()};
+$("shopBtn").onclick=doShop;
+$("shopList").onclick=e=>{const del=e.target.closest("[data-sdel]");if(del){const s=shop.find(x=>x.id===del.dataset.sdel);if(s&&db){const {id,...body}=s;write(()=>db.collection("shop").doc(id).delete()).then(ok=>ok&&toast(t("removed"),()=>write(()=>db.collection("shop").doc(id).set(body))))}return}const li=e.target.closest("[data-sid]");if(!li||!db)return;const s=shop.find(x=>x.id===li.dataset.sid);if(s)write(()=>db.collection("shop").doc(s.id).update({done:!s.done}))};
+$("clearDone").onclick=async()=>{for(const s of shop.filter(x=>x.done))await write(()=>db.collection("shop").doc(s.id).delete())};
+$("file").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const blob=await shrink(f);if(photo)URL.revokeObjectURL(photo.url);photo={blob,url:URL.createObjectURL(blob)};rc=null;renderRcpt()};
+$("readBtn").onclick=readReceipt;
+$("dlgForm").addEventListener("submit",e=>e.preventDefault());
+$("dlg").addEventListener("click",e=>{const b=e.target.closest("button[value]");if(!b)return;e.preventDefault();if(!b.disabled)$("dlg").close(b.value)});
+$("rcOut").addEventListener("change",e=>{const el=e.target;if(!rc||rc==="busy")return;
+  if(el.dataset.ri!==undefined){rc.items[+el.dataset.ri].on=el.checked;renderRcpt()}
+  if(el.dataset.rl!==undefined)rc.items[+el.dataset.rl].loc=el.value;
+  if(el.dataset.rn!==undefined){const x=rc.items[+el.dataset.rn];x[lang]=el.value.trim()||x[lang]}
+  if(el.id==="rcDate"&&okDate(el.value))rc.date=el.value});
+$("rcOut").addEventListener("click",e=>{if(e.target.id==="rcSave")saveReceipt()});
+
+applyLang();
+
+// ---- Supabase: auth, household, data, realtime ----
+const SB_URL="https://bnvjpufvgncokpqtvnbc.supabase.co";
+const SB_KEY="sb_publishable_Y05YDmBM432aZrE-gXz5hw_jNKHXzAN";
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+let hh=null,chan=null,me=null;
+const COLS={items:["id","household_id","n","loc","cat","bought","exp","low","qty","created_at"],shop:["id","household_id","name","done","loc","created_at"]};
+const pick=(tbl,o)=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>COLS[tbl].includes(k)));
+const local=tbl=>tbl==="items"?items:shop;
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+function saveCache(){try{localStorage.setItem("cache",JSON.stringify({hh,items,shop}))}catch(e){}}
+function setLocal(tbl,arr){if(tbl==="items")items=arr;else shop=arr;saveCache();renderAll()}
+const chk=r=>{if(r&&r.error)throw r.error;return r};
+db={collection:tbl=>{const api={
+  doc:id=>{id=id||uuid();return{id,
+    set:async body=>{const row={...pick(tbl,body),id,household_id:hh.id};setLocal(tbl,[...local(tbl).filter(x=>x.id!==id),{...row,t:body.t||Date.now()}]);chk(await sb.from(tbl).upsert(row))},
+    update:async patch=>{const p=pick(tbl,patch);setLocal(tbl,local(tbl).map(x=>x.id===id?{...x,...p}:x));chk(await sb.from(tbl).update(p).eq("id",id))},
+    delete:async()=>{setLocal(tbl,local(tbl).filter(x=>x.id!==id));chk(await sb.from(tbl).delete().eq("id",id))}}},
+  add:async body=>{const r=api.doc();await r.set(body);return r}};return api}};
+
+async function ai(mode,body){
+  const {data,error}=await sb.functions.invoke("ai",{body:{mode,...body}});
+  if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch(e){}throw new Error(m)}
+  return data;
+}
+const toB64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(blob)});
+
+let loadT={};
+async function load(tbl){
+  if(!hh)return;
+  const {data,error}=await sb.from(tbl).select("*").eq("household_id",hh.id);
+  if(error)throw error;
+  setLocal(tbl,data.map(r=>({...r,t:Date.parse(r.created_at)||0})));
+}
+async function loadAll(){
+  try{await Promise.all([load("items"),load("shop")]);setStatus("")}catch(e){setStatus(t("slow"))}
+}
+const later=tbl=>{clearTimeout(loadT[tbl]);loadT[tbl]=setTimeout(()=>load(tbl).catch(()=>{}),250)};
+function listen(){
+  if(chan)sb.removeChannel(chan);
+  chan=sb.channel("hh-"+hh.id)
+    .on("postgres_changes",{event:"*",schema:"public",table:"items",filter:"household_id=eq."+hh.id},()=>later("items"))
+    .on("postgres_changes",{event:"*",schema:"public",table:"shop",filter:"household_id=eq."+hh.id},()=>later("shop"))
+    .subscribe();
+}
+
+function gate(mode,err){
+  document.body.classList.add("gated");
+  document.querySelectorAll(".view").forEach(s=>s.hidden=true);$("gearBtn").hidden=true;
+  const g=$("gate");g.hidden=false;gate.mode=mode;
+  if(mode==="auth"){
+    g.innerHTML=`<h2>${esc(t("hello"))}</h2><p></p>
+    <input id="gEmail" type="email" autocomplete="username" inputmode="email" placeholder="${esc(t("email"))}">
+    <input id="gPass" type="password" autocomplete="current-password" placeholder="${esc(t("pass"))}">
+    <div class="err" id="gErr">${esc(err||"")}</div>
+    <div class="stackb"><button class="btn" id="gIn">${esc(t("signIn"))}</button><button class="btn ghost" id="gUp">${esc(t("signUp"))}</button></div>`;
+  }else{
+    g.innerHTML=`<h2>${esc(t("houseTitle"))}</h2><p>${esc(t("houseSub"))}</p>
+    <button class="btn" id="gNew" style="width:100%">${esc(t("createHouse"))}</button>
+    <div class="or">${esc(t("or"))}</div>
+    <div class="row"><input id="gCode" autocapitalize="characters" autocomplete="off" maxlength="6" placeholder="${esc(t("codePh"))}"><button class="btn" id="gJoin">${esc(t("join"))}</button></div>
+    <div class="err" id="gErr">${esc(err||"")}</div>`;
+  }
+}
+function ungate(){document.body.classList.remove("gated");$("gate").hidden=true;$("gearBtn").hidden=false;go(view||"home")}
+
+async function enter(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){hh=null;gate("auth");return}
+  me=session.user;
+  const {data,error}=await sb.from("members").select("household_id, households(id,code,ai)").eq("user_id",me.id).maybeSingle();
+  if(error){ // offline: run from the cache
+    let c=null;try{c=JSON.parse(localStorage.getItem("cache")||"null")}catch(e){}
+    if(c&&c.hh){hh=c.hh;sample=hh.ai||null;items=c.items||[];shop=c.shop||[];ungate();renderAll();setStatus(t("slow"));return}
+    gate("auth",t("noDb"));return;
+  }
+  if(!data){hh=null;gate("house");return}
+  hh=data.households;sample=hh.ai||null;
+  ungate();renderAll();await loadAll();listen();
+}
+
+$("gate").addEventListener("click",async e=>{
+  const id=e.target.id;const err=m=>{const el=$("gErr");if(el)el.textContent=m};
+  if(id==="gIn"||id==="gUp"){
+    const email=$("gEmail").value.trim(),password=$("gPass").value;
+    if(!email||password.length<6){err(t("authErr"));return}
+    e.target.disabled=true;
+    const r=id==="gIn"?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});
+    e.target.disabled=false;
+    if(r.error||!r.data.session){err(id==="gIn"?t("authErr"):t("signUpErr"));return}
+    enter();
+  }
+  if(id==="gNew"){e.target.disabled=true;const r=await sb.rpc("create_household");e.target.disabled=false;if(r.error){err(r.error.message);return}enter()}
+  if(id==="gJoin"){const code=$("gCode").value.trim();if(code.length<4){err(t("badCode"));return}
+    e.target.disabled=true;const r=await sb.rpc("join_household",{join_code:code});e.target.disabled=false;if(r.error){err(t("badCode"));return}enter()}
+});
+$("gate").addEventListener("keydown",e=>{if(e.key!=="Enter")return;if(e.target.id==="gPass")$("gIn").click();if(e.target.id==="gCode")$("gJoin").click()});
+
+$("gearBtn").onclick=()=>{
+  if(!hh)return;
+  const f=$("dlgForm");
+  f.innerHTML=`<h2 style="margin-top:0">${esc(t("setTitle"))}</h2>
+  <p style="margin:0;color:var(--mute);font-size:14px">${esc(t("inviteSub"))}</p>
+  <div class="code">${esc(hh.code)}</div>
+  <div class="stackb"><button class="btn ghost" type="button" id="cpBtn">${esc(t("copy"))}</button>
+  <p style="margin:8px 0 0;color:var(--mute);font-size:13px">${esc(t("you"))} ${esc(me&&me.email||"")}</p>
+  <div class="two"><button class="btn ghost" value="out">${esc(t("signOut"))}</button><button class="btn" value="close">${esc(t("close"))}</button></div></div>`;
+  const dlg=$("dlg");dlg.returnValue="";dlg.showModal();
+  $("cpBtn").onclick=async()=>{try{await navigator.clipboard.writeText(hh.code);toast(t("copied"))}catch(e){}};
+  dlg.onclose=async()=>{if(dlg.returnValue==="out"){await sb.auth.signOut();try{localStorage.removeItem("cache")}catch(e){}items=[];shop=[];hh=null;gate("auth")}};
+};
+
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&hh)loadAll()});
+const _applyLang=applyLang;applyLang=function(){_applyLang();if(gate.mode&&!$("gate").hidden)gate(gate.mode)};
+enter();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
