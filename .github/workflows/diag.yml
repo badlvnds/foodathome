@@ -1,0 +1,20 @@
+name: Diagnose sign-up
+on: workflow_dispatch
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: bnvjpufvgncokpqtvnbc
+      KEY: sb_publishable_Y05YDmBM432aZrE-gXz5hw_jNKHXzAN
+    steps:
+      - name: Auth config
+        run: |
+          curl -sS "https://api.supabase.com/v1/projects/$REF/config/auth" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            | jq '{mailer_autoconfirm, disable_signup, external_email_enabled, site_url, password_min_length, rate_limit_email_sent}'
+      - name: Try sign-up
+        run: |
+          curl -sS -o r.json -w "status %{http_code}\n" "https://$REF.supabase.co/auth/v1/signup" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" \
+            -d "{\"email\":\"diag-$GITHUB_RUN_ID@example.com\",\"password\":\"diag-$GITHUB_RUN_ID-pass\"}"
+          jq '{error: (.error // .error_code // .msg), has_session: (.access_token != null), confirmed: (.user.email_confirmed_at // .email_confirmed_at)}' r.json || cat r.json | head -c 400
