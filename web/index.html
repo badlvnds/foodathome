@@ -14,9 +14,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Еда дома">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Food at Home — shared kitchen inventory. One phone column, coloured cards per storage place, red "eat first" card, Rubik throughout. */
+/* Food at Home — shared kitchen inventory. One phone column, coloured cards per storage place, red "eat first" card, Manrope throughout. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#131313);--soft:light-dark(#f3f3f0,#1e1e1e);--ink:light-dark(#18181a,#f1f1ee);
 --mute:light-dark(#6a6a68,#a2a29e);--line:light-dark(#e5e5e0,#2d2d2b);--tom:#E24B4A;--tomInk:#A32D2D;
@@ -24,15 +24,15 @@
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.45 Rubik,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{font:16px/1.45 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 96px)}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-h1{font:600 clamp(19px,5.4vw,24px)/1.1 Rubik,sans-serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1{font:600 clamp(19px,5.4vw,24px)/1.1 Manrope,sans-serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row input{flex:1 1 auto;width:auto}.row .btn{flex:none;padding-inline:14px}
-h2{font:600 15px/1.2 Rubik,sans-serif;margin:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
-h2 small{font:500 13px Rubik,sans-serif;color:var(--mute)}
+h2{font:600 15px/1.2 Manrope,sans-serif;margin:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font:500 13px Manrope,sans-serif;color:var(--mute)}
 .lang{flex:none;display:flex;border:1.5px solid var(--line);border-radius:99px;padding:3px}
-.lang button{border:0;background:none;color:var(--mute);font:600 14px Rubik;padding:8px 11px;border-radius:99px;min-height:36px}
+.lang button{border:0;background:none;color:var(--mute);font:600 14px Manrope;padding:8px 11px;border-radius:99px;min-height:36px}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 button,input,select{font:inherit;color:inherit}
 input,select{font-size:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;min-height:46px;width:100%}
@@ -46,7 +46,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2.5px soli
 .seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 16px}
 .stat{background:var(--soft);border-radius:14px;padding:10px 12px}
-.stat b{display:block;font:600 24px/1.1 Rubik}
+.stat b{display:block;font:600 24px/1.1 Manrope}
 .stat span{font-size:13px;color:var(--mute)}
 .x{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:none;display:grid;place-items:center;color:var(--mute)}
 .x svg{width:16px;height:16px}
@@ -86,7 +86,7 @@ nav svg{width:24px;height:24px}
 #gate p{color:var(--mute);margin:0 0 16px}
 #gate input{margin-bottom:10px}#gate .row input{margin-bottom:0}
 .err{color:var(--tomInk);font-size:14px;min-height:20px;margin:4px 0}
-.code{font:600 34px/1 Rubik,sans-serif;letter-spacing:.12em;background:#FAEEDA;color:#633806;border-radius:16px;padding:18px;text-align:center;margin:8px 0}
+.code{font:600 34px/1 Manrope,sans-serif;letter-spacing:.12em;background:#FAEEDA;color:#633806;border-radius:16px;padding:18px;text-align:center;margin:8px 0}
 .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin:22px 0 12px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
 body.gated nav{display:none}
 .hot{margin-top:4px;background:#E24B4A;color:#fff;border-radius:20px;padding:14px}
@@ -129,7 +129,7 @@ dialog{border:0;border-radius:22px 22px 0 0;padding:18px 16px calc(env(safe-area
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 .sec{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;cursor:pointer;font:inherit}
-.sec small{margin-left:auto;font:500 14px Rubik,sans-serif;color:var(--m)}
+.sec small{margin-left:auto;font:500 14px Manrope,sans-serif;color:var(--m)}
 .sec:focus-visible{outline:2.5px solid var(--tom);outline-offset:2px;border-radius:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1.5px solid var(--line);background:none;border-radius:99px;min-height:40px;padding:0 14px;font-size:14px;font-weight:500;white-space:nowrap}.chips button[aria-pressed=true]{border-color:var(--tom);background:var(--tom);color:#fff}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;text-align:start}
