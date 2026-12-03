@@ -41,21 +41,21 @@ jobs:
       - uses: supabase/setup-cli@v1
         if: steps.s.outputs.ok == 'true'
         with:
-          version: latest
+          version: 3.5.0
 
       - name: Database tables and rules
         if: steps.s.outputs.ok == 'true'
         run: |
-          supabase link --project-ref "$PROJECT_REF" -p "$SUPABASE_DB_PASSWORD"
-          supabase db push -p "$SUPABASE_DB_PASSWORD" --include-all
+          supabase link --project-ref "$PROJECT_REF" --yes
+          supabase db push --remote -p "$SUPABASE_DB_PASSWORD" --include-all --yes
 
       - name: Receipt reader function
         if: steps.s.outputs.ok == 'true'
-        run: supabase functions deploy ai --project-ref "$PROJECT_REF" --no-verify-jwt
+        run: supabase functions deploy ai --remote="$PROJECT_REF" --no-verify-jwt --use-api --yes
 
       - name: Anthropic key
         if: steps.s.outputs.ok == 'true' && env.ANTHROPIC_API_KEY != ''
-        run: supabase secrets set --project-ref "$PROJECT_REF" ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY"
+        run: supabase secrets set --remote="$PROJECT_REF" --yes ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY"
 
       - name: Sign-in settings
         if: steps.s.outputs.ok == 'true'
