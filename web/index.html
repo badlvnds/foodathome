@@ -201,7 +201,7 @@ nameRu:"Название (RU)",nameEs:"Название (ES)",loc:"Где леж
 gone:"Кончилось",goneList:"Кончилось → в список покупок",cancel:"Отмена",added:"Добавлено",addedN:n=>`Добавлено продуктов: ${n}`,inList:"Добавлено в список",
 noDb:"Нет связи с базой. Проверь интернет.",loading:"Загружаю…",slow:"Нет связи с базой. Показываю то, что было при последнем открытии.",
 noWrite:"",noAi:"Чтение чеков доступно только для вашего дома.",
-hello:"Привет! Войди, чтобы видеть общий холодильник",email:"Email",pass:"Пароль (от 6 символов)",signIn:"Войти",signUp:"Создать аккаунт",badEmail:"Проверь email — похоже, в нём опечатка.",shortPass:"Пароль нужен минимум из 6 символов.",
+hello:"Привет! Впиши email и пароль, чтобы войти или создать аккаунт",email:"Email",pass:"Пароль (от 6 символов)",signIn:"Войти",signUp:"Создать аккаунт",fillFirst:"Сначала впиши email и придумай пароль в полях выше — и нажми ещё раз.",badEmail:"Проверь email — похоже, в нём опечатка.",shortPass:"Пароль нужен минимум из 6 символов.",
 authErr:"Не получилось войти. Проверь email и пароль.",signUpErr:"Не получилось создать аккаунт. Возможно, он уже есть — попробуй «Войти».",
 houseTitle:"Почти готово",houseSub:"Создай общий дом или присоединись к уже созданному по коду.",createHouse:"Создать наш дом",or:"или",codePh:"Код из 6 символов",join:"Присоединиться",badCode:"Код не подошёл. Проверь и попробуй ещё раз.",
 setTitle:"Наш дом",inviteSub:"Код приглашения. Второй человек создаёт аккаунт и вводит этот код — и вы видите одни и те же продукты.",copy:"Скопировать код",copied:"Скопировано",signOut:"Выйти",close:"Закрыть",you:"Вы вошли как",aiErr:"Не получилось прочитать чек. Попробуй фото ровнее и ближе.",rate:"Слишком много запросов, попробуй через минуту.",
@@ -216,7 +216,7 @@ nameRu:"Nombre (RU)",nameEs:"Nombre (ES)",loc:"Dónde está",exp:"Consumir antes
 gone:"Se acabó",goneList:"Se acabó → a la lista",cancel:"Cancelar",added:"Añadido",addedN:n=>`Productos añadidos: ${n}`,inList:"Añadido a la lista",
 noDb:"Sin conexión con la base. Revisa internet.",loading:"Cargando…",slow:"Sin conexión con la base. Te enseño lo que había la última vez.",
 noWrite:"",noAi:"La lectura de tickets solo está disponible para vuestra casa.",
-hello:"¡Hola! Entra para ver la nevera compartida",email:"Email",pass:"Contraseña (mínimo 6)",signIn:"Entrar",signUp:"Crear cuenta",badEmail:"Revisa el email, parece que tiene un error.",shortPass:"La contraseña necesita al menos 6 caracteres.",
+hello:"¡Hola! Escribe tu email y una contraseña para entrar o crear tu cuenta",email:"Email",pass:"Contraseña (mínimo 6)",signIn:"Entrar",signUp:"Crear cuenta",fillFirst:"Primero escribe tu email y una contraseña arriba, y vuelve a pulsar.",badEmail:"Revisa el email, parece que tiene un error.",shortPass:"La contraseña necesita al menos 6 caracteres.",
 authErr:"No he podido entrar. Revisa el email y la contraseña.",signUpErr:"No he podido crear la cuenta. Quizá ya existe: prueba «Entrar».",
 houseTitle:"Casi listo",houseSub:"Crea vuestra casa o únete a una que ya existe con su código.",createHouse:"Crear nuestra casa",or:"o",codePh:"Código de 6 letras",join:"Unirme",badCode:"El código no vale. Revísalo y prueba otra vez.",
 setTitle:"Nuestra casa",inviteSub:"Código de invitación. La otra persona crea su cuenta y escribe este código, y veis los mismos productos.",copy:"Copiar código",copied:"Copiado",signOut:"Salir",close:"Cerrar",you:"Has entrado como",aiErr:"No he podido leer el ticket. Prueba con una foto más recta y cercana.",rate:"Demasiadas peticiones, prueba en un minuto.",
@@ -532,7 +532,8 @@ $("gate").addEventListener("click",async e=>{
   const id=e.target.id;const err=m=>{const el=$("gErr");if(el)el.textContent=m};
   if(id==="gIn"||id==="gUp"){
     const btn=e.target,email=$("gEmail").value.trim(),password=$("gPass").value,label=btn.textContent;
-    if(!/^\S+@\S+\.\S+$/.test(email)){err(t("badEmail"));return}
+    if(!email&&!password){err(t("fillFirst"));$("gEmail").focus();return}
+    if(!/^\S+@\S+\.\S+$/.test(email)){err(t("badEmail"));$("gEmail").focus();return}
     if(password.length<6){err(t("shortPass"));return}
     btn.disabled=true;btn.innerHTML=`<span class="spin"></span>${esc(label)}`;err("");
     try{
