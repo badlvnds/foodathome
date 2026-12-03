@@ -1,5 +1,5 @@
 // App shell cache: the app opens offline; data always comes from Supabase.
-const V = "fah-v1";
+const V = "fah-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "vendor/supabase-2.119.0.js", "icons/icon-192.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
