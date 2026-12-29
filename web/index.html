@@ -85,6 +85,8 @@ nav svg{width:24px;height:24px}
 #gate h2{font-size:20px;margin:8px 0 6px;display:block}
 #gate p{color:var(--mute);margin:0 0 16px}
 #gate input{margin-bottom:10px}#gate .row input{margin-bottom:0}
+.mrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.btn.sm{min-height:38px;padding:8px 12px;font-size:14px}.rbox{padding:8px 0 4px}.rbox[hidden],.hintbox[hidden]{display:none}
+.linkb{border:0;background:none;color:var(--tomInk);font:inherit;font-weight:600;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 .err{color:var(--tomInk);font-size:14px;min-height:20px;margin:4px 0}
 .code{font:600 34px/1 Manrope,sans-serif;letter-spacing:.12em;background:#FAEEDA;color:#633806;border-radius:16px;padding:18px;text-align:center;margin:8px 0}
 .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin:22px 0 12px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
@@ -204,7 +206,7 @@ noWrite:"",noAi:"Чтение чеков доступно только для в
 hello:"Привет! Впиши email и пароль, чтобы войти или создать аккаунт",email:"Email",pass:"Пароль (от 6 символов)",signIn:"Войти",signUp:"Создать аккаунт",fillFirst:"Сначала впиши email и придумай пароль в полях выше — и нажми ещё раз.",badEmail:"Проверь email — похоже, в нём опечатка.",shortPass:"Пароль нужен минимум из 6 символов.",
 authErr:"Не получилось войти. Проверь email и пароль.",signUpErr:"Не получилось создать аккаунт. Возможно, он уже есть — попробуй «Войти».",
 houseTitle:"Почти готово",houseSub:"Создай общий дом или присоединись к уже созданному по коду.",createHouse:"Создать наш дом",or:"или",codePh:"Код из 6 символов",join:"Присоединиться",badCode:"Код не подошёл. Проверь и попробуй ещё раз.",
-setTitle:"Наш дом",inviteSub:"Код приглашения. Второй человек создаёт аккаунт и вводит этот код — и вы видите одни и те же продукты.",copy:"Скопировать код",copied:"Скопировано",signOut:"Выйти",close:"Закрыть",you:"Вы вошли как",aiErr:"Не получилось прочитать чек. Попробуй фото ровнее и ближе.",rate:"Слишком много запросов, попробуй через минуту.",
+setTitle:"Наш дом",people:"Кто в доме",itsYou:"это ты",resetPass:"Сбросить пароль",newPass:"Новый пароль (от 6 символов)",passSet:"Пароль изменён. Сообщи его — и пусть войдёт с ним.",resetErr:"Не получилось сменить пароль. Попробуй ещё раз.",alone:"Пока ты здесь одна — отправь код приглашения второму человеку.",forgot:"Забыли пароль?",forgotTxt:"Попроси второго человека в доме: пусть откроет профиль (человечек справа вверху) → «Сбросить пароль» напротив тебя и задаст новый. Если пароль забыли оба — его можно сменить в панели Supabase: Authentication → Users.",inviteSub:"Код приглашения. Второй человек создаёт аккаунт и вводит этот код — и вы видите одни и те же продукты.",copy:"Скопировать код",copied:"Скопировано",signOut:"Выйти",close:"Закрыть",you:"Вы вошли как",aiErr:"Не получилось прочитать чек. Попробуй фото ровнее и ближе.",rate:"Слишком много запросов, попробуй через минуту.",
 qty:"шт"},
 es:{title:"Nuestra nevera",tHome:"En casa",tShop:"Comprar",tRcpt:"Ticket",soon:"Comer primero",nothingSoon:"Nada urgente 👌",addTitle:"Añadir a mano",add:"Añadir",addPh:"¿Qué has guardado?",
 fridge:"Nevera",freezer:"Congelador",pantry:"Despensa",house:"Droguería",whereTo:"¿Dónde lo guardas?",expTitle:"Caducidad",orDate:"o fecha exacta",noExp:"sin fecha",pickLoc:"Elige dónde va",usually:n=>`suele durar ~${n} días`,chips:["2 días","3 días","1 semana","2 semanas","1 mes","3 meses"],undo:"Deshacer",removed:"Borrado",empty:"Vacío",low:"queda poco",expired:"caducado",
@@ -219,7 +221,7 @@ noWrite:"",noAi:"La lectura de tickets solo está disponible para vuestra casa."
 hello:"¡Hola! Escribe tu email y una contraseña para entrar o crear tu cuenta",email:"Email",pass:"Contraseña (mínimo 6)",signIn:"Entrar",signUp:"Crear cuenta",fillFirst:"Primero escribe tu email y una contraseña arriba, y vuelve a pulsar.",badEmail:"Revisa el email, parece que tiene un error.",shortPass:"La contraseña necesita al menos 6 caracteres.",
 authErr:"No he podido entrar. Revisa el email y la contraseña.",signUpErr:"No he podido crear la cuenta. Quizá ya existe: prueba «Entrar».",
 houseTitle:"Casi listo",houseSub:"Crea vuestra casa o únete a una que ya existe con su código.",createHouse:"Crear nuestra casa",or:"o",codePh:"Código de 6 letras",join:"Unirme",badCode:"El código no vale. Revísalo y prueba otra vez.",
-setTitle:"Nuestra casa",inviteSub:"Código de invitación. La otra persona crea su cuenta y escribe este código, y veis los mismos productos.",copy:"Copiar código",copied:"Copiado",signOut:"Salir",close:"Cerrar",you:"Has entrado como",aiErr:"No he podido leer el ticket. Prueba con una foto más recta y cercana.",rate:"Demasiadas peticiones, prueba en un minuto.",
+setTitle:"Nuestra casa",people:"Quién está en casa",itsYou:"eres tú",resetPass:"Cambiar contraseña",newPass:"Nueva contraseña (mínimo 6)",passSet:"Contraseña cambiada. Díselo y que entre con ella.",resetErr:"No se pudo cambiar la contraseña. Prueba otra vez.",alone:"De momento estás sola: envía el código de invitación a la otra persona.",forgot:"¿Has olvidado la contraseña?",forgotTxt:"Pídeselo a la otra persona de casa: que abra el perfil (el muñequito arriba a la derecha) → «Cambiar contraseña» junto a tu email y ponga una nueva. Si la habéis olvidado los dos, se puede cambiar en el panel de Supabase: Authentication → Users.",inviteSub:"Código de invitación. La otra persona crea su cuenta y escribe este código, y veis los mismos productos.",copy:"Copiar código",copied:"Copiado",signOut:"Salir",close:"Cerrar",you:"Has entrado como",aiErr:"No he podido leer el ticket. Prueba con una foto más recta y cercana.",rate:"Demasiadas peticiones, prueba en un minuto.",
 qty:"ud"}};
 const LOCS=["fridge","freezer","pantry","house"];
 const SHELF={dairy:7,cheese:14,meat:2,fish:2,veg:6,fruit:7,bread:4,eggs:21,ready:3,sauce:45,dry:180,drink:30,sweets:60,other:7};
@@ -502,7 +504,8 @@ function gate(mode,err){
     <input id="gEmail" type="email" autocomplete="username" inputmode="email" placeholder="${esc(t("email"))}">
     <input id="gPass" type="password" autocomplete="current-password" placeholder="${esc(t("pass"))}">
     <div class="err" id="gErr">${esc(err||"")}</div>
-    <div class="stackb"><button class="btn" id="gIn">${esc(t("signIn"))}</button><button class="btn ghost" id="gUp">${esc(t("signUp"))}</button></div>`;
+    <div class="stackb"><button class="btn" id="gIn">${esc(t("signIn"))}</button><button class="btn ghost" id="gUp">${esc(t("signUp"))}</button>
+    <button class="linkb" id="gForgot" type="button">${esc(t("forgot"))}</button><div class="hintbox" id="gForgotTxt" hidden>${esc(t("forgotTxt"))}</div></div>`;
   }else{
     g.innerHTML=`<h2>${esc(t("houseTitle"))}</h2><p>${esc(t("houseSub"))}</p>
     <button class="btn" id="gNew" style="width:100%">${esc(t("createHouse"))}</button>
@@ -545,6 +548,7 @@ $("gate").addEventListener("click",async e=>{
     }catch(x){err(t("noDb")+" ("+(x&&x.message||x)+")")}
     finally{if(document.body.contains(btn)){btn.disabled=false;btn.textContent=label}}
   }
+  if(id==="gForgot"){const x=$("gForgotTxt");x.hidden=!x.hidden;return}
   if(id==="gNew"){e.target.disabled=true;try{const r=await sb.rpc("create_household");if(r.error){err(r.error.message);return}await enter()}catch(x){err(t("noDb"))}finally{e.target.disabled=false}}
   if(id==="gJoin"){const code=$("gCode").value.trim();if(code.length<4){err(t("badCode"));return}
     e.target.disabled=true;const r=await sb.rpc("join_household",{join_code:code});e.target.disabled=false;if(r.error){err(t("badCode"));return}enter()}
@@ -558,10 +562,22 @@ $("gearBtn").onclick=()=>{
   <p style="margin:0;color:var(--mute);font-size:14px">${esc(t("inviteSub"))}</p>
   <div class="code">${esc(hh.code)}</div>
   <div class="stackb"><button class="btn ghost" type="button" id="cpBtn">${esc(t("copy"))}</button>
-  <p style="margin:8px 0 0;color:var(--mute);font-size:13px">${esc(t("you"))} ${esc(me&&me.email||"")}</p>
+  <h2 style="margin:14px 0 4px">${esc(t("people"))}</h2><div id="mem" class="meta" style="color:var(--mute)">${esc(t("loading"))}</div>
   <div class="two"><button class="btn ghost" value="out">${esc(t("signOut"))}</button><button class="btn" value="close">${esc(t("close"))}</button></div></div>`;
   const dlg=$("dlg");dlg.returnValue="";dlg.showModal();
   $("cpBtn").onclick=async()=>{try{await navigator.clipboard.writeText(hh.code);toast(t("copied"))}catch(e){}};
+  const memBox=$("mem");
+  const drawMem=list=>{memBox.innerHTML=list.map(p=>`<div class="mrow"><div class="grow"><div style="color:var(--ink);font-weight:500;overflow-wrap:anywhere">${esc(p.email||"—")}</div>${p.me?`<div style="font-size:13px">${esc(t("itsYou"))}</div>`:""}</div>${p.me?"":`<button type="button" class="btn ghost sm" data-reset="${esc(p.id)}">${esc(t("resetPass"))}</button>`}</div>
+    ${p.me?"":`<div class="rbox" data-rbox="${esc(p.id)}" hidden><input type="text" autocomplete="off" autocapitalize="off" placeholder="${esc(t("newPass"))}" data-rpass="${esc(p.id)}"><div class="two" style="margin-top:8px"><button type="button" class="btn ghost" data-rcancel="${esc(p.id)}">${esc(t("cancel"))}</button><button type="button" class="btn" data-rsave="${esc(p.id)}">${esc(t("save"))}</button></div><div class="err" data-rerr="${esc(p.id)}"></div></div>`}`).join("")+(list.length<2?`<p style="font-size:13px;margin:6px 0 0">${esc(t("alone"))}</p>`:"")};
+  ai("members",{}).then(r=>drawMem(r.members||[])).catch(()=>{memBox.textContent=t("noDb")});
+  memBox.onclick=async e=>{const b=e.target.closest("button");if(!b)return;
+    const id=b.dataset.reset||b.dataset.rcancel||b.dataset.rsave;const box=memBox.querySelector(`[data-rbox="${CSS.escape(id)}"]`);
+    if(b.dataset.reset){box.hidden=false;box.querySelector("input").focus()}
+    if(b.dataset.rcancel)box.hidden=true;
+    if(b.dataset.rsave){const pw=box.querySelector("input").value,er=box.querySelector(".err");
+      if(pw.length<6){er.textContent=t("shortPass");return}
+      b.disabled=true;er.textContent="";
+      try{await ai("reset",{user_id:id,password:pw});box.hidden=true;toast(t("passSet"))}catch(x){er.textContent=t("resetErr")}finally{b.disabled=false}}};
   dlg.onclose=async()=>{if(dlg.returnValue==="out"){await sb.auth.signOut();try{localStorage.removeItem("cache")}catch(e){}items=[];shop=[];hh=null;gate("auth")}};
 };
 

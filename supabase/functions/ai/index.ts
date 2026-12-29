@@ -39,10 +39,34 @@ Deno.serve(async (req) => {
   if (!u?.user) return json({ error: "auth" }, 401);
   const { data: m } = await admin.from("members").select("household_id, households(ai)").eq("user_id", u.user.id).maybeSingle();
   // deno-lint-ignore no-explicit-any
-  if (!m || !(m as any).households?.ai) return json({ error: "forbidden" }, 403);
+  if (!m) return json({ error: "forbidden" }, 403);
 
-  let body: { mode?: string; name?: string; image?: string; shop?: { id: string; name: string }[] };
+  let body: { mode?: string; name?: string; image?: string; shop?: { id: string; name: string }[]; user_id?: string; password?: string };
   try { body = await req.json(); } catch { return json({ error: "body" }, 400); }
+
+  // Household members: list each other and reset each other's password (no email needed).
+  if (body.mode === "members") {
+    const { data: rows } = await admin.from("members").select("user_id, created_at").eq("household_id", m.household_id).order("created_at");
+    const out = [];
+    for (const r of rows || []) {
+      const { data: x } = await admin.auth.admin.getUserById(r.user_id);
+      out.push({ id: r.user_id, email: x?.user?.email || "", me: r.user_id === u.user.id });
+    }
+    return json({ members: out });
+  }
+  if (body.mode === "reset") {
+    const target = String(body.user_id || ""), password = String(body.password || "");
+    if (password.length < 6 || password.length > 72) return json({ error: "short" }, 400);
+    if (target === u.user.id) return json({ error: "self" }, 400);
+    const { data: t } = await admin.from("members").select("household_id").eq("user_id", target).maybeSingle();
+    if (!t || t.household_id !== m.household_id) return json({ error: "forbidden" }, 403);
+    const { error } = await admin.auth.admin.updateUserById(target, { password });
+    if (error) { console.error(error.message); return json({ error: "reset" }, 500); }
+    return json({ ok: true });
+  }
+
+  // deno-lint-ignore no-explicit-any
+  if (!(m as any).households?.ai) return json({ error: "forbidden" }, 403);
 
   try {
     if (body.mode === "guess") {
